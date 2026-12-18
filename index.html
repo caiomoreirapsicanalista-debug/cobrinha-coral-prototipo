@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf0">
+  <title>Cobrinha Coral · Studio Lobo Branco</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="motor.js"></script>
+  <script defer src="desenhos.js"></script>
+  <script defer src="arte.js"></script>
+  <script defer src="jogo.js"></script>
+</head>
+<body>
+<main class="phone">
+  <header><span class="mark" data-icon="Gamepad2"></span>Studio Lobo Branco</header>
+  <section id="menu" aria-labelledby="title">
+    <h1 id="title">Cobrinha <em>Coral</em></h1>
+    <div class="hero" id="panorama" aria-hidden="true"></div>
+    <p class="goal">Pegue o leão para marcar um ponto<br>e fazer a cobrinha crescer.</p>
+    <fieldset id="choices">
+      <legend>Escolha o tabuleiro</legend>
+      <div class="modes">
+        <label>
+          <input type="radio" name="mode" value="open" checked>
+          <span class="option"><span class="mini" id="open"></span>
+            <span class="caption"><strong>Campo aberto</strong><span class="radio" data-icon="Check"></span></span>
+            <span class="detail">Sem paredes</span>
+          </span>
+        </label>
+        <label>
+          <input type="radio" name="mode" value="maze">
+          <span class="option"><span class="mini" id="maze"></span>
+            <span class="caption"><strong>Labirinto</strong><span class="radio" data-icon="Check"></span></span>
+            <span class="detail">Com paredes</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <button id="start" type="button" class="primary"><span data-icon="Play"></span><span id="verb">Jogar no campo aberto</span></button>
+  </section>
+  <section id="match" hidden aria-labelledby="match-mode">
+    <h1 id="match-mode" tabindex="-1"></h1>
+    <div class="vista" aria-hidden="true"></div>
+    <div class="console">
+      <div class="scorebar">
+        <div>Pontos <b id="score">000</b></div>
+        <div><span data-icon="Trophy"></span>Recorde <b id="best">000</b></div>
+      </div>
+      <div class="screen">
+        <div id="board" role="img" aria-describedby="how rule" tabindex="0"></div>
+        <div id="message" role="status" hidden></div>
+      </div>
+    </div>
+    <div id="how" class="hint"><span class="swipe"><span data-icon="ArrowLeftRight"></span><span data-icon="Pointer"></span></span><span>Deslize no tabuleiro para virar.</span></div>
+    <p id="rule"></p>
+    <button id="action" type="button" class="primary"><span id="symbol" data-icon="Pause"></span><span id="control">Pausar</span></button>
+    <button class="back" type="button"><span data-icon="ArrowLeft"></span>Trocar tabuleiro</button>
+  </section>
+  <p class="sr" role="status" id="announcement"></p>
+</main>
+</body>
+</html>
